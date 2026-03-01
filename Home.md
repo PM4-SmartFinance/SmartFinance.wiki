@@ -26,6 +26,6 @@ Welcome to the project documentation for **SmartFinance**, a PM4 project at the 
 
 ## Project Setup Links
 
-- **Jira Board:** [Link to your Jira]
-- **Miro Kanban:** [Link to your Miro]
-- **Teams Chat:** [Link to your Teams]
+- **Jira Board:** [Jira](https://smartfinancepm4.atlassian.net/jira/software/projects/KAN/boards/2)
+- **Miro Kanban:** [Miro](https://miro.com/app/board/uXjVG5dDlf0=/)
+- **Teams Chat:** [Teams](https://teams.microsoft.com/l/chat/19:9b777d24bad1448cb6cab4a2a14f9005@thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D)
