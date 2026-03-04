@@ -11,7 +11,7 @@ Welcome to the project documentation for **SmartFinance**, a PM4 project at the 
 - [1. Context](1.-Context)
 - [2. Objectives and Functional Overview](2.-Objectives-and-Functional-Overview)
 - [3. Quality Attributes](3.-Quality-Attributes)
-- [4. Constraints](4.-Constraints)
+- [4. Known Constraints](4.-Known-Constraints)
 - [5. Principles](5.-Principles)
 - [6. Architecture](6.-Architecture)
 - [7. External Interfaces](7.-External-Interfaces)
