@@ -1,0 +1,44 @@
+@startuml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+title SmartFinance - Component Diagram (Backend API Container)
+
+ContainerDb(database, "PostgreSQL Database", "External Container")
+
+Container_Boundary(backend, "Backend API (Node.js REST API)") {
+  Component(controller, "API Controller Layer", "Express/Fastify", "HTTP routing, request parsing, response formatting.")
+  Component(auth, "Authentication Service", "Node.js", "Session validation, password hashing, optional 2FA (TOTP), RBAC enforcement.")
+  Component(transactionService, "Transaction Service", "Node.js", "Validation, normalization, processing, transaction boundaries.")
+  Component(categorization, "Categorization Engine", "Node.js", "Rule-based classification, optional AI integration.")
+  Component(budget, "Budget Service", "Node.js", "Budget tracking, limit validation.")
+  Component(reporting, "Reporting Service", "Node.js", "Aggregation, filtering, dashboard data.")
+  Component(audit, "Audit / Logging Component", "Node.js", "Login attempts, user actions, security events.")
+  Component(repository, "Data Access Layer", "ORM/Repository", "Transactional DB access.")
+  Component(extensionStorage, "Extension Storage Service", "Node.js", "Controlled module data access, JSON-based persistence, namespace isolation.")
+  Component(moduleLoader, "Module Loader", "Node.js", "Module discovery, version validation.")
+  Component(hookSystem, "Hook System", "Node.js", "Lifecycle events, controlled extension invocation.")
+  Component(importerInterface, "Importer Interface", "Node.js", "Standardized importer contract, normalized transaction output.")
+}
+
+Rel(controller, auth, "Delegates")
+Rel(controller, transactionService, "Delegates")
+Rel(controller, budget, "Delegates")
+Rel(controller, reporting, "Delegates")
+Rel(transactionService, categorization, "Triggers")
+Rel(transactionService, hookSystem, "Emits events")
+Rel(transactionService, repository, "Persists via")
+Rel(categorization, repository, "Reads rules")
+Rel(budget, repository, "Reads/Writes")
+Rel(reporting, repository, "Reads")
+Rel(auth, repository, "Reads/Writes")
+Rel(auth, audit, "Logs events")
+Rel(transactionService, audit, "Logs events")
+Rel(moduleLoader, hookSystem, "Registers hooks")
+Rel(moduleLoader, importerInterface, "Registers importers")
+Rel(importerInterface, transactionService, "Sends normalized data")
+Rel(hookSystem, extensionStorage, "Controlled access")
+Rel(extensionStorage, repository, "Persists via")
+Rel(repository, database, "SQL / ORM")
+
+@enduml

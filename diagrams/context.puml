@@ -1,0 +1,16 @@
+@startuml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title SmartFinance - System Context Diagram
+
+Person(user, "User", "Manages personal finances: uploads transactions, views dashboard, manages budgets.")
+
+System(smartfinance, "SmartFinance System", "Self-hosted financial management platform for importing, categorizing, and visualizing bank transactions.")
+
+System_Ext(bankingApi, "External Banking APIs", "Optional future integration for financial data.")
+
+Rel(user, smartfinance, "Uses", "HTTPS")
+Rel(bankingApi, smartfinance, "Provides financial data", "REST/HTTPS (optional)")
+
+@enduml

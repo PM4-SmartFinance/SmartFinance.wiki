@@ -1,0 +1,19 @@
+@startuml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+title SmartFinance - Container Diagram
+
+Person(user, "User", "Manages personal finances.")
+
+System_Boundary(system, "SmartFinance System") {
+  Container(frontend, "Frontend", "React (TypeScript), PWA", "User interface, dashboard rendering, module UI registry, HTTPS communication.")
+  Container(backend, "Backend API", "Node.js (REST API)", "Authentication & RBAC, transaction processing, categorization engine, budget management, API routing, extension layer (plugin loader, importer interface, hook system).")
+  ContainerDb(database, "Database", "PostgreSQL", "Users, transactions, categories, budgets, configuration data.")
+}
+
+Rel(user, frontend, "Uses", "HTTPS")
+Rel(frontend, backend, "Calls API", "HTTPS, REST, JSON")
+Rel(backend, database, "Reads/Writes", "ORM / SQL")
+
+@enduml
