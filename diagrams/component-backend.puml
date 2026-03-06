@@ -2,43 +2,72 @@
 
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
+LAYOUT_TOP_DOWN()
+
 title SmartFinance - Component Diagram (Backend API Container)
 
 ContainerDb(database, "PostgreSQL Database", "External Container")
 
 Container_Boundary(backend, "Backend API (Node.js REST API)") {
+
   Component(controller, "API Controller Layer", "Express/Fastify", "HTTP routing, request parsing, response formatting.")
-  Component(auth, "Authentication Service", "Node.js", "Session validation, password hashing, optional 2FA (TOTP), RBAC enforcement.")
-  Component(transactionService, "Transaction Service", "Node.js", "Validation, normalization, processing, transaction boundaries.")
-  Component(categorization, "Categorization Engine", "Node.js", "Rule-based classification, optional AI integration.")
+
+  Component(moduleLoader, "Module Loader", "Node.js", "Module discovery, version validation.")
+  Component(hookSystem, "Hook System", "Node.js", "Lifecycle events, extension invocation.")
+  Component(importerInterface, "Importer Interface", "Node.js", "Standardized importer contract.")
+
+  Component(transactionService, "Transaction Service", "Node.js", "Validation, normalization, categorization, transaction boundaries.")
   Component(budget, "Budget Service", "Node.js", "Budget tracking, limit validation.")
   Component(reporting, "Reporting Service", "Node.js", "Aggregation, filtering, dashboard data.")
-  Component(audit, "Audit / Logging Component", "Node.js", "Login attempts, user actions, security events.")
+  Component(extensionStorage, "Extension Storage", "Node.js", "Namespace-isolated JSON persistence.")
+  Component(auth, "Authentication Service", "Node.js", "Session validation, password hashing, optional 2FA (TOTP), RBAC.")
+  Component(audit, "Audit / Logging", "Node.js", "Login attempts, user actions, security events.")
+
+  Component(categorization, "Categorization Engine", "Node.js", "Rule-based classification.")
+
   Component(repository, "Data Access Layer", "ORM/Repository", "Transactional DB access.")
-  Component(extensionStorage, "Extension Storage Service", "Node.js", "Controlled module data access, JSON-based persistence, namespace isolation.")
-  Component(moduleLoader, "Module Loader", "Node.js", "Module discovery, version validation.")
-  Component(hookSystem, "Hook System", "Node.js", "Lifecycle events, controlled extension invocation.")
-  Component(importerInterface, "Importer Interface", "Node.js", "Standardized importer contract, normalized transaction output.")
 }
 
-Rel(controller, auth, "Delegates")
-Rel(controller, transactionService, "Delegates")
-Rel(controller, budget, "Delegates")
-Rel(controller, reporting, "Delegates")
-Rel(transactionService, categorization, "Triggers")
-Rel(transactionService, hookSystem, "Emits events")
-Rel(transactionService, repository, "Persists via")
-Rel(categorization, repository, "Reads rules")
-Rel(budget, repository, "Reads/Writes")
-Rel(reporting, repository, "Reads")
-Rel(auth, repository, "Reads/Writes")
-Rel(auth, audit, "Logs events")
-Rel(transactionService, audit, "Logs events")
-Rel(moduleLoader, hookSystem, "Registers hooks")
-Rel(moduleLoader, importerInterface, "Registers importers")
-Rel(importerInterface, transactionService, "Sends normalized data")
-Rel(hookSystem, extensionStorage, "Controlled access")
-Rel(extensionStorage, repository, "Persists via")
-Rel(repository, database, "SQL / ORM")
+' === Extension tier row ===
+Lay_R(moduleLoader, hookSystem)
+Lay_R(hookSystem, importerInterface)
+
+' === Service tier row ===
+Lay_R(transactionService, budget)
+Lay_R(budget, reporting)
+Lay_R(reporting, extensionStorage)
+Lay_R(extensionStorage, auth)
+Lay_R(auth, audit)
+
+' === Vertical ordering ===
+Lay_D(controller, moduleLoader)
+Lay_D(moduleLoader, transactionService)
+Lay_D(transactionService, categorization)
+
+' === Controller delegates to services ===
+Rel_D(controller, transactionService, "Delegates")
+Rel_D(controller, budget, "Delegates")
+Rel_D(controller, reporting, "Delegates")
+Rel_D(controller, auth, "Delegates")
+
+' === Core service interactions ===
+Rel_D(transactionService, categorization, "Triggers")
+Rel_R(auth, audit, "Logs events")
+
+' === Extension flow ===
+Rel_D(moduleLoader, importerInterface, "Registers")
+Rel_D(moduleLoader, hookSystem, "Registers")
+Rel_D(importerInterface, transactionService, "Normalized data")
+Rel_D(hookSystem, extensionStorage, "Controlled access")
+
+' === All persistence through repository ===
+Rel_D(transactionService, repository, "Persists via")
+Rel_D(auth, repository, "Reads/Writes")
+Rel_D(budget, repository, "Reads/Writes")
+Rel_D(reporting, repository, "Reads")
+Rel_D(extensionStorage, repository, "Persists via")
+
+' === Database ===
+Rel_D(repository, database, "SQL / ORM")
 
 @enduml

@@ -2,29 +2,41 @@
 
 !include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
 
+LAYOUT_TOP_DOWN()
+
 title SmartFinance - Component Diagram (React Frontend)
 
 Container_Boundary(frontend, "React Frontend (PWA)") {
+
   Component(routing, "Routing Layer", "React Router", "Route definitions, protected routes.")
+  Component(errorBoundary, "Error Boundary", "React", "Global UI error handling.")
+
   Component(layout, "Layout Components", "React", "App shell, navigation, dashboard layout.")
   Component(pages, "UI Pages", "React", "Dashboard, transactions, budgets, settings.")
+
   Component(zustand, "Client State Store", "Zustand", "Auth state, active filters, UI flags.")
   Component(reactQuery, "Server State Management", "TanStack Query", "Data fetching, caching, background refetch, loading & error state.")
+
   Component(api, "API Service Layer", "Fetch/Axios", "Fetch wrapper, cookie-based session, error normalization.")
-  Component(errorBoundary, "Error Boundary", "React", "Global UI error handling.")
+
   Component(registry, "Extension Registry", "React", "Widget registration, route injection, navigation injection.")
   Component(extensions, "Extension UI Modules", "React", "Dashboard widgets, feature pages.")
 }
 
-Rel(routing, pages, "Loads route")
-Rel(pages, layout, "Rendered inside")
-Rel(pages, zustand, "Reads/Writes client state")
-Rel(pages, reactQuery, "Requests server data")
-Rel(reactQuery, api, "Performs HTTP requests")
-Rel(pages, errorBoundary, "Wrapped by")
-Rel(registry, extensions, "Registers modules")
-Rel(pages, registry, "Renders registered widgets")
-Rel(extensions, reactQuery, "Fetch module data")
-Rel(extensions, zustand, "Read shared filters")
+' === Main vertical flow ===
+Rel_D(routing, pages, "Loads route")
+Rel_D(pages, reactQuery, "Requests server data")
+Rel_D(reactQuery, api, "Performs HTTP requests")
+
+' === Horizontal relationships ===
+Rel_R(routing, errorBoundary, "Wraps pages")
+Rel_L(pages, layout, "Rendered inside")
+Rel_L(pages, zustand, "Reads/Writes client state")
+
+' === Extension flow ===
+Rel_R(pages, registry, "Renders registered widgets")
+Rel_D(registry, extensions, "Registers modules")
+Rel_L(extensions, zustand, "Read shared filters")
+Rel_L(extensions, reactQuery, "Fetch module data")
 
 @enduml
