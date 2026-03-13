@@ -1,0 +1,29 @@
+@startuml
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Deployment.puml
+
+title SmartFinance - Deployment Diagram (Infrastructure Mapping)
+
+Deployment_Node(server, "Production Environment", "Self-Hosted Server / VPS") {
+  
+  Deployment_Node(docker, "Docker Engine", "Container Runtime") {
+    
+    Deployment_Node(proxyNode, "Reverse Proxy Node", "Optional") {
+      Container(proxy, "Reverse Proxy", "Nginx / Traefik", "Terminates external HTTPS traffic on port 443.")
+    }
+    
+    Deployment_Node(backendNode, "Backend Node", "Internal Network") {
+      Container(backend, "Backend API Container", "Node.js REST API", "Runs core logic and serves frontend assets. Exposed internally on port 3000.")
+    }
+    
+    Deployment_Node(dbNode, "Database Node", "Internal Network") {
+      ContainerDb(database, "Database Container", "PostgreSQL", "Stores application data via attached persistent volume. Exposed internally on port 5432.")
+    }
+    
+  }
+}
+
+Rel(proxy, backend, "Routes traffic to", "HTTP")
+Rel(backend, database, "Reads/Writes", "TCP 5432")
+
+@enduml
