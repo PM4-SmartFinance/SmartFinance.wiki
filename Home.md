@@ -1,12 +1,20 @@
-<!-- Provide an overview of your project repository -->
-
 # SmartFinance Wiki
-
 Welcome to the project documentation for **SmartFinance**, a PM4 project at the ZHAW School of Engineering. This wiki serves as an always up-to-date travel guide for the product.
+
+**What is SmartFinance?**
+SmartFinance is a self-hosted, modular personal finance management platform. It allows users to import bank transactions, categorize them via a deterministic rules engine, and visualize multi-year financial trends—all while maintaining 100% data sovereignty via local Docker deployment.
 
 ---
 
-## Table of Contents
+## Quick Start & Developer Onboarding
+If you are a new developer joining the project, please start with our repository documentation before diving into the architectural wiki:
+* **[README.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/README.md):** Local environment setup, Bun workspace configuration, and Docker Compose commands.
+* **[CONTRIBUTING.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/CONTRIBUTING.md):** Git branching strategy (GitHub Flow), Conventional Commits, and Jira integration.
+* **[TEST.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/TEST.md):** Testing architecture, Vitest conventions, and mocking guidelines.
+
+---
+
+## Table of Contents (Software Guidebook)
 
 - [01. Context](01.-Context)
 - [02. Objectives and Functional Overview](02.-Objectives-and-functional-overview)
@@ -26,6 +34,7 @@ Welcome to the project documentation for **SmartFinance**, a PM4 project at the 
 
 ## Project Setup Links
 
+- **Code Repository:** [GitHub](https://github.com/PM4-SmartFinance/SmartFinance)
 - **Jira Board:** [Jira](https://smartfinancepm4.atlassian.net/jira/software/projects/KAN/boards/2)
 - **Miro Kanban:** [Miro](https://miro.com/app/board/uXjVG5dDlf0=/)
 - **Teams Chat:** [Teams](https://teams.microsoft.com/l/chat/19:9b777d24bad1448cb6cab4a2a14f9005@thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D)
