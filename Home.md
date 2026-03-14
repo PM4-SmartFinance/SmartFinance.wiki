@@ -2,7 +2,7 @@
 Welcome to the project documentation for **SmartFinance**, a PM4 project at the ZHAW School of Engineering. This wiki serves as an always up-to-date travel guide for the product.
 
 **What is SmartFinance?**
-SmartFinance is a self-hosted, modular personal finance management platform. It allows users to import bank transactions, categorize them via a deterministic rules engine, and visualize multi-year financial trends—all while maintaining 100% data sovereignty via local Docker deployment.
+SmartFinance is a self-hosted, modular personal finance management platform. It allows users to import bank transactions, categorize them via a deterministic rules engine, and visualize multi-year financial trends — all while maintaining 100% data sovereignty via local Docker deployment.
 
 ---
 
