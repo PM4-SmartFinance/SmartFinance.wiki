@@ -12,6 +12,12 @@ If you are a new developer joining the project, please start with our repository
 * **[CONTRIBUTING.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/CONTRIBUTING.md):** Git branching strategy (GitHub Flow), Conventional Commits, and Jira integration.
 * **[TEST.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/TEST.md):** Testing architecture, Vitest conventions, and mocking guidelines.
 
+**Documentation split:**
+- Use the README for a quick start, project status, and first-time onboarding.
+- Use the wiki for the full guidebook, architecture, deployment, operations, and meeting archive.
+- Use CONTRIBUTING.md for branch and pull request workflow.
+- Use TEST.md for test patterns, script usage, and coverage expectations.
+
 ---
 
 ## Table of Contents (Software Guidebook)
@@ -29,6 +35,7 @@ If you are a new developer joining the project, please start with our repository
 - [11. Installation (Deployment)](11.-Installation-Deployment)
 - [12. Operation and Support](12.-Operation-and-Support)
 - [13. Decision Log](13.-Decision-Log)
+- [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes)
 
 ---
 
