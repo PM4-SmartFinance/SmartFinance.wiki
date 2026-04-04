@@ -36,6 +36,7 @@ If you are a new developer joining the project, please start with our repository
 - [12. Operation and Support](12.-Operation-and-Support)
 - [13. Decision Log](13.-Decision-Log)
 - [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes)
+- [15. Evaluation Grid](15.-Evaluation-Grid)
 
 ---
 
