@@ -37,6 +37,15 @@ If you are a new developer joining the project, please start with our repository
 - [13. Decision Log](13.-Decision-Log)
 - [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes)
 - [15. Evaluation Grid](15.-Evaluation-Grid)
+- [16. Sprachprodukt - Technical Report Skeleton](16.-Sprachprodukt-Technical-Report)
+- [17. Sprachprodukt - Evaluation Rubric](17.-Sprachprodukt-Evaluation-Rubric)
+
+---
+
+## Sprachprodukt (PM4)
+
+- [16. Sprachprodukt - Technical Report Skeleton](16.-Sprachprodukt-Technical-Report): structure and writing checklist for the final paper.
+- [17. Sprachprodukt - Evaluation Rubric](17.-Sprachprodukt-Evaluation-Rubric): formal evaluation matrix (report + demo evidence) for submission.
 
 ---
 
