@@ -35,7 +35,7 @@ If you are a new developer joining the project, please start with our repository
 - [11. Installation (Deployment)](11.-Installation-Deployment)
 - [12. Operation and Support](12.-Operation-and-Support)
 - [13. Decision Log](13.-Decision-Log)
-- [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes)
+- [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes) — Bi-weekly team meetings, decisions, action items, and release notes
 - [15. Evaluation Grid](15.-Evaluation-Grid)
 - [16. Sprachprodukt - Technical Report Skeleton](16.-Sprachprodukt-Technical-Report)
 - [17. Sprachprodukt - Evaluation Rubric](17.-Sprachprodukt-Evaluation-Rubric)
