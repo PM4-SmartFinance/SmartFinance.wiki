@@ -36,16 +36,18 @@ If you are a new developer joining the project, please start with our repository
 - [12. Operation and Support](12.-Operation-and-Support)
 - [13. Decision Log](13.-Decision-Log)
 - [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes) — Bi-weekly team meetings, decisions, action items, and release notes
-- [15. Evaluation Grid](15.-Evaluation-Grid)
-- [16. Sprachprodukt - Technical Report Skeleton](16.-Sprachprodukt-Technical-Report)
-- [17. Sprachprodukt - Evaluation Rubric](17.-Sprachprodukt-Evaluation-Rubric)
+- [15. Evaluation Grid](15.-Evaluation-Grid) — PM4 rubric and tracking for project phases
+- [16. Official End-User Manual Evaluation Grid](16.-Official-End-User-Manual-Evaluation-Grid) — Scoring rubric for end-user manual assessment
+- [17. Official End-User Manual](17.-Official-End-User-Manual) — Complete user guide for SmartFinance end users
+- [18. Retrospective](18.-Retrospective) — Weekly pre-meeting handout for team reflection, blockers, and follow-up actions
 
 ---
 
-## Sprachprodukt (PM4)
+## Sprachprodukt & Assessment (PM4)
 
-- [16. Sprachprodukt - Technical Report Skeleton](16.-Sprachprodukt-Technical-Report): structure and writing checklist for the final paper.
-- [17. Sprachprodukt - Evaluation Rubric](17.-Sprachprodukt-Evaluation-Rubric): formal evaluation matrix (report + demo evidence) for submission.
+- **[16. Official End-User Manual Evaluation Grid](16.-Official-End-User-Manual-Evaluation-Grid):** Formal rubric (5 criteria, 100 points) for evaluating the official end-user manual and live demonstration.
+- **[17. Official End-User Manual](17.-Official-End-User-Manual):** The complete user guide addressing all four core modules and adhering to the evaluation grid.
+- **Technical Paper & Presentation:** Future chapters for the technical Sprachprodukt (final written paper and live demo).
 
 ---
 
