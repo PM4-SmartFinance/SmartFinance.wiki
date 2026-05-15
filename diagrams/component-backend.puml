@@ -10,7 +10,7 @@ ContainerDb(database, "PostgreSQL Database", "External Container")
 
 Container_Boundary(backend, "Backend API (Node.js REST API)") {
 
-  Component(controller, "API Controller Layer", "Express/Fastify", "HTTP routing, request parsing, response formatting.")
+  Component(controller, "API Controller Layer", "Fastify", "HTTP routing, request parsing, response formatting.")
 
   Component(moduleLoader, "Module Loader", "Node.js", "Module discovery, version validation.")
   Component(hookSystem, "Hook System", "Node.js", "Lifecycle events, extension invocation.")

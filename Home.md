@@ -11,6 +11,7 @@ If you are a new developer joining the project, please start with our repository
 * **[README.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/README.md):** Local environment setup, Bun workspace configuration, and Docker Compose commands.
 * **[CONTRIBUTING.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/CONTRIBUTING.md):** Git branching strategy (GitHub Flow), Conventional Commits, and Jira integration.
 * **[TEST.md](https://github.com/PM4-SmartFinance/SmartFinance/blob/main/TEST.md):** Testing architecture, Vitest conventions, and mocking guidelines.
+* **Architecture Decision Records (ADRs):** https://github.com/PM4-SmartFinance/SmartFinance/blob/main/docs/adr/README.md
 
 **Documentation split:**
 - Use the README for a quick start, project status, and first-time onboarding.
