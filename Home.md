@@ -37,7 +37,7 @@ If you are a new developer joining the project, please start with our repository
 - [12. Operation and Support](12.-Operation-and-Support)
 - [13. Decision Log](13.-Decision-Log)
 - [14. Meeting Minutes & Release Notes](14.-Meeting-Minutes) — Bi-weekly team meetings, decisions, action items, and release notes
-- [15. Retrospective](15.-Retrospective) — Weekly pre-meeting handout for team reflection, blockers, and follow-up actions
+- [15. Retrospective](15.-Retrospective) — Retrospective archive and pre-meeting handout for team reflection, blockers, and follow-up actions
 - [16. Evaluation Grid](16.-Evaluation-Grid) — PM4 rubric and tracking for project phases
 - [17. Official End-User Manual Evaluation Grid](17.-Official-End-User-Manual-Evaluation-Grid) — Scoring rubric for end-user manual assessment
 - [18. Official End-User Manual](18.-Official-End-User-Manual) — Complete user guide for SmartFinance end users
